@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            padding: 20px; 
+            background: #1a1a2e; 
+            color: white; 
+        }
+        .icons { display: flex; flex-wrap: wrap; gap: 20px; }
+        .icon-item { text-align: center; }
+        canvas { display: block; margin: 10px auto; border: 1px solid #333; }
+        a { color: #e94560; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>PWA Icon Generator</h1>
+    <p>Right-click each icon and "Save image as..." to the icons folder</p>
+    <div class="icons" id="icons"></div>
+    
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const container = document.getElementById('icons');
+        
+        sizes.forEach(size => {
+            const div = document.createElement('div');
+            div.className = 'icon-item';
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Background with gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#1a1a2e');
+            gradient.addColorStop(1, '#16213e');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, size * 0.2);
+            ctx.fill();
+            
+            // Card shape
+            const cardWidth = size * 0.5;
+            const cardHeight = size * 0.65;
+            const cardX = (size - cardWidth) / 2;
+            const cardY = (size - cardHeight) / 2;
+            
+            const cardGradient = ctx.createLinearGradient(cardX, cardY, cardX + cardWidth, cardY + cardHeight);
+            cardGradient.addColorStop(0, '#16213e');
+            cardGradient.addColorStop(1, '#0f0f1a');
+            ctx.fillStyle = cardGradient;
+            ctx.beginPath();
+            ctx.roundRect(cardX, cardY, cardWidth, cardHeight, size * 0.05);
+            ctx.fill();
+            
+            // Border glow
+            ctx.strokeStyle = '#e94560';
+            ctx.lineWidth = size * 0.02;
+            ctx.beginPath();
+            ctx.roundRect(cardX, cardY, cardWidth, cardHeight, size * 0.05);
+            ctx.stroke();
+            
+            // Number "1" symbol
+            ctx.fillStyle = '#e94560';
+            ctx.font = `bold ${size * 0.25}px serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('♦', size / 2, size / 2);
+            
+            div.appendChild(canvas);
+            
+            const label = document.createElement('span');
+            label.textContent = `icon-${size}.png`;
+            div.appendChild(label);
+            
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = `icon-${size}.png`;
+            link.textContent = 'Download';
+            link.onclick = () => {
+                const a = document.createElement('a');
+                a.href = canvas.toDataURL('image/png');
+                a.download = `icon-${size}.png`;
+                a.click();
+            };
+            div.appendChild(link);
+            
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>
+
+
